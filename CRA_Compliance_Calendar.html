@@ -31,8 +31,8 @@
   --cat-lease: #7C3AED;
   --cat-dsl: #15803D;
 
-  --sidebar-w: 220px;
-  --topbar-h: 56px;
+  --sidebar-w: 200px;
+  --topbar-h: 44px;
   --bg: #F8F9FB;
   --surface: #FFFFFF;
   --border: #E5E7EB;
@@ -50,7 +50,7 @@
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   background: var(--bg);
   color: var(--text-primary);
   min-height: 100vh;
@@ -95,7 +95,7 @@ body {
 }
 
 .sb-section {
-  padding: 16px 8px 4px;
+  padding: 10px 8px 4px;
 }
 .sb-section-label {
   font-size: 10px; font-weight: 600; letter-spacing: 0.8px;
@@ -174,19 +174,19 @@ body {
 
 /* ─── PAGE CONTENT ────────────────────────────────────────── */
 #content {
-  padding: 24px;
+  padding: 12px 18px;
   flex: 1;
 }
 
 /* ─── OVERDUE BANNER ──────────────────────────────────────── */
 .alert-banner {
-  display: flex; align-items: flex-start; gap: 12px;
+  display: flex; align-items: flex-start; gap: 10px;
   background: var(--overdue-bg);
   border: 1px solid #FECACA;
   border-left: 4px solid var(--overdue);
   border-radius: 6px;
-  padding: 12px 16px;
-  margin-bottom: 20px;
+  padding: 7px 14px;
+  margin-bottom: 10px;
 }
 .alert-banner-icon { color: var(--overdue); margin-top: 1px; flex-shrink: 0; }
 .alert-banner-title { font-size: 13px; font-weight: 600; color: #991B1B; margin-bottom: 2px; }
@@ -196,34 +196,34 @@ body {
 .stats-row {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 8px;
+  margin-bottom: 10px;
   align-items: start;
 }
 .stats-quad {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
-  gap: 8px;
+  gap: 6px;
 }
 .stat-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 12px 14px;
+  padding: 8px 12px;
 }
-.stat-label { font-size: 10px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
-.stat-value { font-size: 28px; font-weight: 700; line-height: 1; }
+.stat-label { font-size: 9px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+.stat-value { font-size: 22px; font-weight: 700; line-height: 1; }
 .stat-value.overdue { color: var(--overdue); }
 .stat-value.blue { color: var(--primary); }
 .stat-value.amber { color: var(--due-soon); }
 .stat-value.green { color: #16A34A; }
-.stat-sub { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+.stat-sub { font-size: 9px; color: var(--text-muted); margin-top: 2px; }
 
 /* ─── TOOLBAR ─────────────────────────────────────────────── */
 .toolbar {
-  display: flex; align-items: center; gap: 12px;
-  margin-bottom: 16px; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px; flex-wrap: wrap;
 }
 .view-toggle {
   display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
@@ -261,7 +261,7 @@ body {
 
 /* ─── MONTH NAV STRIP ─────────────────────────────────────── */
 .month-strip {
-  display: flex; gap: 4px; margin-bottom: 16px; flex-wrap: wrap;
+  display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap;
 }
 .mstrip-btn {
   padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 500;
@@ -281,7 +281,7 @@ body {
 #view-list { display: none; }
 
 .cal-header {
-  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px; margin-bottom: 6px;
 }
 .cal-nav-btn {
   width: 28px; height: 28px; border-radius: 6px;
@@ -291,7 +291,7 @@ body {
   font-family: inherit;
 }
 .cal-nav-btn:hover { border-color: var(--primary); color: var(--primary); }
-.cal-month-label { font-size: 16px; font-weight: 600; color: var(--text-primary); min-width: 160px; }
+.cal-month-label { font-size: 14px; font-weight: 600; color: var(--text-primary); min-width: 140px; }
 .cal-today-btn {
   margin-left: 4px; padding: 4px 12px; border-radius: 6px;
   border: 1px solid var(--border); background: var(--surface);
@@ -312,7 +312,7 @@ body {
   border-bottom: 1px solid var(--border);
 }
 .cal-dow {
-  padding: 8px 10px; font-size: 11px; font-weight: 600;
+  padding: 5px 8px; font-size: 10px; font-weight: 600;
   color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;
   text-align: left;
 }
@@ -320,10 +320,10 @@ body {
   display: grid; grid-template-columns: repeat(7, 1fr);
 }
 .cal-cell {
-  min-height: 100px;
+  min-height: 72px;
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  padding: 6px;
+  padding: 4px;
   position: relative;
   vertical-align: top;
 }
@@ -576,18 +576,18 @@ body {
 .permit-status::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
 
 /* ─── WEATHER CARD ────────────────────────────────────────── */
-.wx-card { padding: 14px 16px; }
+.wx-card { padding: 8px 12px; }
 .wx-now {
-  display: flex; align-items: center; gap: 10px;
-  padding-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+  padding-bottom: 6px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
-.wx-now-icon { font-size: 28px; line-height: 1; }
-.wx-now-temp { font-size: 26px; font-weight: 700; color: var(--text-primary); line-height: 1; }
-.wx-now-unit { font-size: 14px; color: var(--text-muted); font-weight: 400; }
-.wx-now-detail { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
-.wx-now-cond { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+.wx-now-icon { font-size: 22px; line-height: 1; }
+.wx-now-temp { font-size: 20px; font-weight: 700; color: var(--text-primary); line-height: 1; }
+.wx-now-unit { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+.wx-now-detail { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
+.wx-now-cond { font-size: 11px; font-weight: 500; color: var(--text-primary); }
 
 .wx-forecast { display: flex; gap: 6px; }
 .wx-day {
