@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICP — Crane, TX Compliance Calendar</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1414CC;
+  --primary-light: #E8E8FF;
+  --primary-hover: #1010A0;
+  --overdue: #DC2626;
+  --overdue-bg: #FEF2F2;
+  --overdue-light: #FCA5A5;
+  --due-soon: #D97706;
+  --due-soon-bg: #FFFBEB;
+  --this-month: #1414CC;
+  --this-month-bg: #E8E8FF;
+  --next-month: #7C3AED;
+  --next-month-bg: #F5F3FF;
+  --far-future: #6B7280;
+  --far-future-bg: #F9FAFB;
+
+  --cat-air: #0284C7;
+  --cat-mining: #B45309;
+  --cat-radiation: #DC2626;
+  --cat-water: #0891B2;
+  --cat-spcc: #BE185D;
+  --cat-policy: #4B5563;
+  --cat-lease: #7C3AED;
+  --cat-dsl: #15803D;
+
+  --sidebar-w: 220px;
+  --topbar-h: 56px;
+  --bg: #F8F9FB;
+  --surface: #FFFFFF;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --text-primary: #111827;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+  --sidebar-bg: #1C1C2E;
+  --sidebar-text: #C4C4D4;
+  --sidebar-active: #FFFFFF;
+  --sidebar-hover: rgba(255,255,255,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ─── SIDEBAR ─────────────────────────────────────────────── */
+#sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 100;
+}
+
+.sb-logo {
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.sb-logo-mark {
+  width: 32px; height: 32px;
+  background: var(--primary);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px; color: #fff;
+  letter-spacing: -0.5px;
+}
+.sb-logo-text {
+  font-size: 14px; font-weight: 600; color: #fff;
+  letter-spacing: 0.2px;
+}
+.sb-logo-sub {
+  font-size: 10px; color: rgba(255,255,255,0.4);
+  font-weight: 400; margin-top: 1px;
+}
+
+.sb-section {
+  padding: 16px 8px 4px;
+}
+.sb-section-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.8px;
+  color: rgba(255,255,255,0.3); text-transform: uppercase;
+  padding: 0 8px; margin-bottom: 4px;
+}
+
+.sb-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 6px;
+  cursor: pointer; color: var(--sidebar-text);
+  font-size: 13px; font-weight: 400;
+  transition: background 0.15s, color 0.15s;
+  margin-bottom: 1px;
+}
+.sb-item:hover { background: var(--sidebar-hover); color: #fff; }
+.sb-item.active { background: var(--primary); color: #fff; font-weight: 500; }
+.sb-item svg { opacity: 0.7; flex-shrink: 0; }
+.sb-item.active svg { opacity: 1; }
+
+.sb-sub { padding-left: 28px; }
+.sb-sub .sb-item { font-size: 12px; padding: 6px 10px; }
+
+.sb-site-badge {
+  margin: auto 8px 12px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.sb-site-name { font-size: 12px; font-weight: 600; color: #fff; }
+.sb-site-detail { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+/* ─── MAIN SHELL ──────────────────────────────────────────── */
+#main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ─── TOPBAR ──────────────────────────────────────────────── */
+#topbar {
+  height: var(--topbar-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 24px;
+  position: sticky; top: 0; z-index: 50;
+}
+.tb-title { font-size: 15px; font-weight: 600; color: var(--text-primary); flex: 1; }
+.tb-search {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 12px; width: 220px;
+}
+.tb-search input {
+  border: none; background: transparent; outline: none;
+  font-size: 12px; color: var(--text-primary); width: 100%;
+  font-family: inherit;
+}
+.tb-search input::placeholder { color: var(--text-muted); }
+.tb-site-chip {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 20px;
+  background: var(--primary-light); color: var(--primary);
+  font-size: 12px; font-weight: 500;
+}
+.tb-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; cursor: pointer;
+}
+
+/* ─── PAGE CONTENT ────────────────────────────────────────── */
+#content {
+  padding: 24px;
+  flex: 1;
+}
+
+/* ─── OVERDUE BANNER ──────────────────────────────────────── */
+.alert-banner {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--overdue-bg);
+  border: 1px solid #FECACA;
+  border-left: 4px solid var(--overdue);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+.alert-banner-icon { color: var(--overdue); margin-top: 1px; flex-shrink: 0; }
+.alert-banner-title { font-size: 13px; font-weight: 600; color: #991B1B; margin-bottom: 2px; }
+.alert-banner-text { font-size: 12px; color: #B91C1C; }
+
+/* ─── STATS CARDS ─────────────────────────────────────────── */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px;
+  margin-bottom: 20px;
+  align-items: start;
+}
+.stats-quad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.stat-label { font-size: 10px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+.stat-value { font-size: 28px; font-weight: 700; line-height: 1; }
+.stat-value.overdue { color: var(--overdue); }
+.stat-value.blue { color: var(--primary); }
+.stat-value.amber { color: var(--due-soon); }
+.stat-value.green { color: #16A34A; }
+.stat-sub { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+
+/* ─── TOOLBAR ─────────────────────────────────────────────── */
+.toolbar {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px; flex-wrap: wrap;
+}
+.view-toggle {
+  display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+}
+.view-btn {
+  padding: 6px 16px; font-size: 12px; font-weight: 500;
+  cursor: pointer; background: var(--surface); color: var(--text-secondary);
+  border: none; border-right: 1px solid var(--border);
+  transition: background 0.15s, color 0.15s;
+  font-family: inherit;
+}
+.view-btn:last-child { border-right: none; }
+.view-btn.active { background: var(--primary); color: #fff; }
+.view-btn:hover:not(.active) { background: var(--bg); color: var(--text-primary); }
+
+.sep { flex: 1; }
+
+.filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 500;
+  cursor: pointer; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-secondary);
+  transition: all 0.15s;
+}
+.chip:hover { border-color: var(--primary); color: var(--primary); }
+.chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.chip.cat-air.active    { background: var(--cat-air); border-color: var(--cat-air); }
+.chip.cat-mining.active { background: var(--cat-mining); border-color: var(--cat-mining); }
+.chip.cat-radiation.active { background: var(--cat-radiation); border-color: var(--cat-radiation); }
+.chip.cat-water.active  { background: var(--cat-water); border-color: var(--cat-water); }
+.chip.cat-spcc.active   { background: var(--cat-spcc); border-color: var(--cat-spcc); }
+.chip.cat-dsl.active    { background: var(--cat-dsl); border-color: var(--cat-dsl); }
+.chip.cat-policy.active { background: var(--cat-policy); border-color: var(--cat-policy); }
+.chip.cat-lease.active  { background: var(--cat-lease); border-color: var(--cat-lease); }
+
+/* ─── MONTH NAV STRIP ─────────────────────────────────────── */
+.month-strip {
+  display: flex; gap: 4px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.mstrip-btn {
+  padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 500;
+  cursor: pointer; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-secondary);
+  transition: all 0.15s; white-space: nowrap;
+  font-family: inherit;
+}
+.mstrip-btn:hover { border-color: var(--primary); color: var(--primary); }
+.mstrip-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.mstrip-btn.has-overdue { border-color: var(--overdue); color: var(--overdue); }
+.mstrip-btn.has-overdue.active { background: var(--overdue); color: #fff; border-color: var(--overdue); }
+
+/* ─── MONTH CALENDAR VIEW ─────────────────────────────────── */
+#view-month { display: block; }
+#view-lifecycle { display: none; }
+#view-list { display: none; }
+
+.cal-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.cal-nav-btn {
+  width: 28px; height: 28px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--surface);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: var(--text-secondary); transition: all 0.15s;
+  font-family: inherit;
+}
+.cal-nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+.cal-month-label { font-size: 16px; font-weight: 600; color: var(--text-primary); min-width: 160px; }
+.cal-today-btn {
+  margin-left: 4px; padding: 4px 12px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--surface);
+  font-size: 12px; font-weight: 500; cursor: pointer;
+  color: var(--text-secondary); transition: all 0.15s; font-family: inherit;
+}
+.cal-today-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+.cal-grid {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cal-dow-row {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.cal-dow {
+  padding: 8px 10px; font-size: 11px; font-weight: 600;
+  color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;
+  text-align: left;
+}
+.cal-cells {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+}
+.cal-cell {
+  min-height: 100px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 6px;
+  position: relative;
+  vertical-align: top;
+}
+.cal-cell:nth-child(7n) { border-right: none; }
+.cal-cell.other-month { background: var(--bg); }
+.cal-cell.today { background: #F0F0FF; }
+.cal-day-num {
+  font-size: 12px; font-weight: 500; color: var(--text-secondary);
+  margin-bottom: 4px; display: inline-block;
+}
+.cal-cell.today .cal-day-num {
+  background: var(--primary); color: #fff;
+  border-radius: 50%; width: 22px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+}
+
+/* ─── EVENT BARS ──────────────────────────────────────────── */
+.ev-bar {
+  display: block; padding: 2px 6px; border-radius: 3px;
+  font-size: 10px; font-weight: 500; margin-bottom: 2px;
+  cursor: pointer; transition: opacity 0.15s; line-height: 1.4;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border-left: 3px solid transparent;
+}
+.ev-bar:hover { opacity: 0.8; }
+.ev-bar.overdue    { background: var(--overdue-bg); color: #991B1B; border-left-color: var(--overdue); }
+.ev-bar.due-soon   { background: var(--due-soon-bg); color: #92400E; border-left-color: var(--due-soon); }
+.ev-bar.this-month { background: var(--this-month-bg); color: #1e40af; border-left-color: var(--this-month); }
+.ev-bar.next-month { background: var(--next-month-bg); color: #5B21B6; border-left-color: var(--next-month); }
+.ev-bar.far-future { background: var(--far-future-bg); color: var(--text-secondary); border-left-color: #D1D5DB; }
+
+.cal-more {
+  font-size: 10px; color: var(--primary); cursor: pointer;
+  padding: 1px 4px; font-weight: 500;
+}
+
+/* ─── LIFECYCLE VIEW ──────────────────────────────────────── */
+.lifecycle-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px; overflow: auto;
+}
+.lc-header-row {
+  display: flex; padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.lc-label-col { width: 220px; flex-shrink: 0; font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.lc-timeline { flex: 1; display: flex; }
+.lc-year-label { font-size: 11px; color: var(--text-muted); font-weight: 600; flex: 1; text-align: center; }
+
+.lc-permit-row {
+  display: flex; align-items: center;
+  padding: 8px 16px; border-bottom: 1px solid var(--border);
+  min-height: 40px;
+}
+.lc-permit-row:hover { background: var(--bg); }
+.lc-permit-name { width: 220px; flex-shrink: 0; }
+.lc-permit-title { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+.lc-permit-id { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+.lc-bar-area { flex: 1; position: relative; height: 24px; }
+.lc-bar {
+  position: absolute; height: 18px; border-radius: 4px; top: 3px;
+  background: var(--primary); opacity: 0.85;
+  display: flex; align-items: center; padding: 0 6px;
+  font-size: 9px; font-weight: 600; color: #fff; white-space: nowrap;
+  overflow: hidden; cursor: pointer;
+}
+.lc-bar.expired { background: var(--text-muted); opacity: 0.5; }
+.lc-bar.no-exp { background: #16A34A; opacity: 0.85; }
+.lc-bar.expiring { background: var(--due-soon); }
+.lc-today-line {
+  position: absolute; top: 0; bottom: 0; width: 2px;
+  background: var(--overdue); z-index: 5;
+}
+
+/* ─── LIST VIEW ───────────────────────────────────────────── */
+.list-table {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden; width: 100%;
+}
+.list-table table {
+  width: 100%; border-collapse: collapse;
+}
+.list-table th {
+  padding: 10px 14px; font-size: 11px; font-weight: 600;
+  color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;
+  text-align: left; background: var(--bg); border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.list-table td {
+  padding: 9px 14px; font-size: 12px; color: var(--text-primary);
+  border-bottom: 1px solid var(--border); vertical-align: middle;
+}
+.list-table tr:last-child td { border-bottom: none; }
+.list-table tr:hover td { background: var(--bg); cursor: pointer; }
+
+.status-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 12px;
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px;
+}
+.status-pill.overdue    { background: var(--overdue-bg); color: #991B1B; }
+.status-pill.due-soon   { background: var(--due-soon-bg); color: #92400E; }
+.status-pill.this-month { background: var(--this-month-bg); color: #1e40af; }
+.status-pill.next-month { background: var(--next-month-bg); color: #5B21B6; }
+.status-pill.far-future { background: var(--far-future-bg); color: var(--text-secondary); }
+
+.cat-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  margin-right: 4px; vertical-align: middle;
+}
+
+/* ─── DETAIL PANEL ────────────────────────────────────────── */
+#detail-panel {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: 380px; background: var(--surface);
+  border-left: 1px solid var(--border);
+  z-index: 200; display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.08);
+}
+#detail-panel.open { transform: translateX(0); }
+
+.dp-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.dp-close {
+  width: 28px; height: 28px; border-radius: 6px;
+  border: 1px solid var(--border); background: transparent;
+  cursor: pointer; font-size: 16px; color: var(--text-secondary);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-family: inherit;
+}
+.dp-close:hover { background: var(--bg); }
+.dp-title { font-size: 15px; font-weight: 600; color: var(--text-primary); flex: 1; }
+.dp-body { padding: 16px 20px; overflow-y: auto; flex: 1; }
+
+.dp-field { margin-bottom: 14px; }
+.dp-field-label { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.dp-field-value { font-size: 13px; color: var(--text-primary); line-height: 1.5; }
+.dp-field-value a { color: var(--primary); text-decoration: none; }
+
+.dp-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 600;
+}
+.dp-badge.overdue    { background: var(--overdue-bg); color: #991B1B; }
+.dp-badge.due-soon   { background: var(--due-soon-bg); color: #92400E; }
+.dp-badge.this-month { background: var(--this-month-bg); color: #1e40af; }
+.dp-badge.next-month { background: var(--next-month-bg); color: #5B21B6; }
+.dp-badge.far-future { background: var(--far-future-bg); color: var(--text-secondary); }
+
+.dp-weather {
+  background: #F0FDF4; border: 1px solid #BBF7D0;
+  border-radius: 6px; padding: 10px 12px; margin-top: 8px;
+  font-size: 12px; color: #166534; line-height: 1.5;
+}
+
+/* ─── OVERLAY ─────────────────────────────────────────────── */
+#overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.2); z-index: 150;
+}
+#overlay.show { display: block; }
+
+/* ─── PERMITS VIEW ────────────────────────────────────────── */
+#view-permits { display: none; }
+.permits-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px;
+}
+.permits-title { font-size: 16px; font-weight: 600; color: var(--text-primary); flex: 1; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 16px; border-radius: 6px;
+  background: var(--primary); color: #fff;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  border: none; font-family: inherit; transition: background 0.15s;
+}
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 14px; border-radius: 6px;
+  background: var(--surface); color: var(--text-primary);
+  font-size: 12px; font-weight: 500; cursor: pointer;
+  border: 1px solid var(--border); font-family: inherit; transition: all 0.15s;
+}
+.btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+.upload-zone {
+  display: none;
+  border: 2px dashed var(--border-strong);
+  border-radius: 8px; background: var(--bg);
+  padding: 28px 24px; text-align: center;
+  margin-bottom: 16px; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.upload-zone.visible { display: block; }
+.upload-zone:hover, .upload-zone.drag-over {
+  border-color: var(--primary); background: var(--primary-light);
+}
+.upload-zone input[type=file] { display: none; }
+.upload-icon { font-size: 28px; margin-bottom: 8px; }
+.upload-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+.upload-sub { font-size: 12px; color: var(--text-muted); }
+.upload-sub span { color: var(--primary); font-weight: 500; cursor: pointer; }
+.upload-sub span:hover { text-decoration: underline; }
+.upload-types { font-size: 10px; color: var(--text-muted); margin-top: 8px; }
+.upload-success {
+  display: none; background: #F0FDF4; border: 1px solid #BBF7D0;
+  border-radius: 6px; padding: 10px 14px; margin-bottom: 12px;
+  font-size: 12px; color: #166534; font-weight: 500;
+}
+.upload-success.visible { display: block; }
+
+.permits-table {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden;
+}
+.permits-table table { width: 100%; border-collapse: collapse; }
+.permits-table th {
+  padding: 10px 14px; font-size: 11px; font-weight: 600;
+  color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;
+  text-align: left; background: var(--bg); border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.permits-table td {
+  padding: 11px 14px; font-size: 12px; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.permits-table tr:last-child td { border-bottom: none; }
+.permits-table tr:hover td { background: var(--bg); }
+.permit-id { font-size: 11px; font-weight: 600; color: var(--primary); font-family: monospace; }
+.permit-agency { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.permit-status {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 12px;
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px;
+}
+.permit-status.active  { background: #F0FDF4; color: #166534; }
+.permit-status.expired { background: var(--far-future-bg); color: var(--text-muted); }
+.permit-status.expiring { background: var(--due-soon-bg); color: #92400E; }
+.permit-status.no-exp  { background: #F0FDF4; color: #166534; }
+.permit-status.pending { background: var(--primary-light); color: var(--primary); }
+.permit-status::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
+
+/* ─── WEATHER CARD ────────────────────────────────────────── */
+.wx-card { padding: 14px 16px; }
+.wx-now {
+  display: flex; align-items: center; gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+.wx-now-icon { font-size: 28px; line-height: 1; }
+.wx-now-temp { font-size: 26px; font-weight: 700; color: var(--text-primary); line-height: 1; }
+.wx-now-unit { font-size: 14px; color: var(--text-muted); font-weight: 400; }
+.wx-now-detail { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+.wx-now-cond { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+
+.wx-forecast { display: flex; gap: 6px; }
+.wx-day {
+  flex: 1; text-align: center;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 4px;
+}
+.wx-day-name { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+.wx-day-icon { font-size: 16px; margin-bottom: 3px; }
+.wx-day-hi { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+.wx-day-lo { font-size: 10px; color: var(--text-muted); }
+.wx-day-wind { font-size: 9px; color: var(--text-secondary); margin-top: 3px; line-height: 1.3; }
+.wx-day-warn { display: block; margin-top: 3px; font-size: 9px; font-weight: 600; color: var(--due-soon); background: var(--due-soon-bg); border-radius: 3px; padding: 1px 3px; }
+.wx-fetched { font-size: 9px; color: var(--text-muted); margin-top: 8px; text-align: right; }
+
+/* ─── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .stats-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .stats-quad { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-mark">ICP</div>
+    <div>
+      <div class="sb-logo-text">Invisio ICP</div>
+      <div class="sb-logo-sub">Compliance Platform</div>
+    </div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Navigation</div>
+    <div class="sb-item" onclick="">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </div>
+    <div class="sb-item active" id="sb-calendar" onclick="navCalendar()">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Calendar
+    </div>
+    <div class="sb-item" id="sb-permits" onclick="navPermits()">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Permits
+      <span style="margin-left:auto;background:var(--primary);color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:700;">14</span>
+    </div>
+    <div class="sb-item">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Issues
+      <span style="margin-left:auto;background:#DC2626;color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:700;">1</span>
+    </div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Inspect</div>
+    <div class="sb-sub">
+      <div class="sb-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+        Inspections
+      </div>
+      <div class="sb-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+        Inspectables
+      </div>
+      <div class="sb-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+        Site Visits
+      </div>
+      <div class="sb-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Definitions
+      </div>
+    </div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Admin</div>
+    <div class="sb-item">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Settings
+    </div>
+    <div class="sb-item">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      All Sites
+    </div>
+  </div>
+
+  <div class="sb-site-badge">
+    <div class="sb-site-name">Crane, TX</div>
+    <div class="sb-site-detail">Covia Energy LLC · 817 ac</div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <div class="tb-title">Compliance Calendar</div>
+    <div class="tb-search">
+      <svg width="14" height="14" fill="none" stroke="#9CA3AF" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Search actions…" oninput="handleSearch(this.value)">
+    </div>
+    <div class="tb-site-chip">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Site: Crane, TX
+    </div>
+    <div class="tb-avatar" title="George M.">GM</div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <div id="content">
+
+    <!-- OVERDUE BANNER -->
+    <div class="alert-banner" id="overdue-banner">
+      <div class="alert-banner-icon">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div>
+        <div class="alert-banner-title">Overdue Compliance Action Detected</div>
+        <div class="alert-banner-text" id="overdue-banner-text">Loading overdue items…</div>
+      </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="stats-row">
+      <div class="stats-quad">
+        <div class="stat-card">
+          <div class="stat-label">Overdue</div>
+          <div class="stat-value overdue" id="stat-overdue">—</div>
+          <div class="stat-sub">Immediate action</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Due This Month</div>
+          <div class="stat-value blue" id="stat-thismonth">—</div>
+          <div class="stat-sub" id="stat-thismonth-label">March 2026</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Next 30 Days</div>
+          <div class="stat-value amber" id="stat-soon">—</div>
+          <div class="stat-sub">Rolling window</div>
+        </div>
+        <div class="stat-card" style="cursor:pointer;" onclick="navPermits()">
+          <div class="stat-label">Active Permits</div>
+          <div class="stat-value green">14</div>
+          <div class="stat-sub">Tap to view all</div>
+        </div>
+      </div>
+      <!-- WEATHER CARD — data from NWS MAF/112,107 fetched 2026-03-24 -->
+      <div class="stat-card wx-card">
+        <div class="stat-label">Site / Season &nbsp;·&nbsp; Crane County, TX &nbsp;·&nbsp; Semi-arid</div>
+
+        <!-- TODAY -->
+        <div class="wx-now">
+          <div class="wx-now-icon" id="wx-now-icon">☀️</div>
+          <div>
+            <div><span class="wx-now-temp" id="wx-now-temp">92</span><span class="wx-now-unit">°F</span></div>
+            <div class="wx-now-cond" id="wx-now-cond">Sunny &nbsp;·&nbsp; This Afternoon</div>
+            <div class="wx-now-detail" id="wx-now-detail">Wind: SW 5 mph &nbsp;·&nbsp; Spring — peak dust season begins</div>
+          </div>
+        </div>
+
+        <!-- 5-DAY FORECAST — rebuilt dynamically when /api/weather responds -->
+        <div class="wx-forecast" id="wx-forecast-grid">
+
+          <div class="wx-day">
+            <div class="wx-day-name">Wed</div>
+            <div class="wx-day-icon">☀️</div>
+            <div class="wx-day-hi">93°</div>
+            <div class="wx-day-lo">63°</div>
+            <div class="wx-day-wind">S 15 mph<br>No precip</div>
+          </div>
+
+          <div class="wx-day">
+            <div class="wx-day-name">Thu</div>
+            <div class="wx-day-icon">☀️</div>
+            <div class="wx-day-hi">94°</div>
+            <div class="wx-day-lo">61°</div>
+            <div class="wx-day-wind">S 15–20 mph<br>No precip</div>
+          </div>
+
+          <div class="wx-day">
+            <div class="wx-day-name">Fri</div>
+            <div class="wx-day-icon">☀️</div>
+            <div class="wx-day-hi">77°</div>
+            <div class="wx-day-lo">51°</div>
+            <div class="wx-day-wind">E 10–25 mph<br>No precip</div>
+            <span class="wx-day-warn">⚠ High Wind</span>
+          </div>
+
+          <div class="wx-day">
+            <div class="wx-day-name">Sat</div>
+            <div class="wx-day-icon">⛅</div>
+            <div class="wx-day-hi">73°</div>
+            <div class="wx-day-lo">55°</div>
+            <div class="wx-day-wind">E 5–10 mph<br>No precip</div>
+          </div>
+
+          <div class="wx-day">
+            <div class="wx-day-name">Sun</div>
+            <div class="wx-day-icon">🌤️</div>
+            <div class="wx-day-hi">84°</div>
+            <div class="wx-day-lo">59°</div>
+            <div class="wx-day-wind">S 10–20 mph<br>No precip</div>
+          </div>
+
+        </div>
+        <div class="wx-fetched" id="wx-footer">NWS · MAF · Updated Mar 24, 2026 · High winds may affect Method 22 surveys</div>
+      </div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar" id="cal-toolbar">
+      <div class="view-toggle">
+        <button class="view-btn active" onclick="setView('month')">Month</button>
+        <button class="view-btn" onclick="setView('lifecycle')">Lifecycle</button>
+        <button class="view-btn" onclick="setView('list')">List</button>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="filter-chips">
+        <div class="chip active" onclick="toggleCat('all')" id="chip-all">All</div>
+        <div class="chip cat-air"       onclick="toggleCat('air')"       id="chip-air">Air</div>
+        <div class="chip cat-mining"    onclick="toggleCat('mining')"    id="chip-mining">Mining</div>
+        <div class="chip cat-radiation" onclick="toggleCat('radiation')" id="chip-radiation">Radiation</div>
+        <div class="chip cat-water"     onclick="toggleCat('water')"     id="chip-water">Water</div>
+        <div class="chip cat-spcc"      onclick="toggleCat('spcc')"      id="chip-spcc">SPCC</div>
+        <div class="chip cat-dsl"       onclick="toggleCat('dsl')"       id="chip-dsl">DSL</div>
+        <div class="chip cat-policy"    onclick="toggleCat('policy')"    id="chip-policy">Policy</div>
+        <div class="chip cat-lease"     onclick="toggleCat('lease')"     id="chip-lease">Lease</div>
+      </div>
+    </div>
+
+    <!-- MONTH NAV STRIP -->
+    <div class="month-strip" id="month-strip"></div>
+
+    <!-- MONTH VIEW -->
+    <div id="view-month">
+      <div class="cal-header">
+        <button class="cal-nav-btn" onclick="navMonth(-1)">&#8249;</button>
+        <div class="cal-month-label" id="cal-month-label"></div>
+        <button class="cal-nav-btn" onclick="navMonth(1)">&#8250;</button>
+        <button class="cal-today-btn" onclick="goToday()">Today</button>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-dow-row">
+          <div class="cal-dow">Sun</div><div class="cal-dow">Mon</div>
+          <div class="cal-dow">Tue</div><div class="cal-dow">Wed</div>
+          <div class="cal-dow">Thu</div><div class="cal-dow">Fri</div>
+          <div class="cal-dow">Sat</div>
+        </div>
+        <div class="cal-cells" id="cal-cells"></div>
+      </div>
+    </div>
+
+    <!-- LIFECYCLE VIEW -->
+    <div id="view-lifecycle">
+      <div class="lifecycle-wrap" id="lifecycle-wrap"></div>
+    </div>
+
+    <!-- LIST VIEW -->
+    <div id="view-list">
+      <div class="list-table" id="list-table"></div>
+    </div>
+
+    <!-- PERMITS VIEW -->
+    <div id="view-permits">
+      <div class="permits-header">
+        <div class="permits-title">Permits &amp; Authorizations — Crane, TX</div>
+        <button class="btn-secondary" onclick="navCalendar()">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back to Calendar
+        </button>
+        <button class="btn-primary" onclick="toggleUpload()">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Import Permit
+        </button>
+      </div>
+
+      <!-- UPLOAD ZONE -->
+      <div class="upload-zone" id="upload-zone"
+           onclick="document.getElementById('permit-file-input').click()"
+           ondragover="event.preventDefault();this.classList.add('drag-over')"
+           ondragleave="this.classList.remove('drag-over')"
+           ondrop="handleFileDrop(event)">
+        <input type="file" id="permit-file-input" accept=".pdf,.xlsx,.xls,.csv,.docx"
+               onchange="handleFileSelect(event)">
+        <div class="upload-icon">📄</div>
+        <div class="upload-title">Drop permit file here</div>
+        <div class="upload-sub">or <span>browse to upload</span></div>
+        <div class="upload-types">Accepted formats: PDF, XLSX, CSV, DOCX &nbsp;·&nbsp; New permits will be parsed and added to your compliance calendar</div>
+      </div>
+
+      <!-- SUCCESS TOAST -->
+      <div class="upload-success" id="upload-success"></div>
+
+      <!-- PERMITS TABLE -->
+      <div class="permits-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Permit / Authorization</th>
+              <th>Agency</th>
+              <th>Category</th>
+              <th>Effective</th>
+              <th>Expiry</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="permits-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closePanel()"></div>
+
+<!-- DETAIL PANEL -->
+<div id="detail-panel">
+  <div class="dp-header">
+    <div style="flex:1">
+      <div class="dp-title" id="dp-title"></div>
+      <div style="margin-top:6px;" id="dp-badge-wrap"></div>
+    </div>
+    <button class="dp-close" onclick="closePanel()">&#10005;</button>
+  </div>
+  <div class="dp-body" id="dp-body"></div>
+</div>
+
+<script>
+/* ====================================================
+   DATA DEFINITIONS
+   ==================================================== */
+const SITE = {
+  name: 'Crane Silica Sand Facility',
+  code: 'CRA',
+  company: 'Covia Energy LLC',
+  address: '10750 FM 1233, Crane, TX 79731',
+  county: 'Crane County',
+  rn: 'RN105584395',
+  cn: 'CN602716614',
+  state: 'Texas',
+  region: 'TCEQ Region 16 – Midland',
+  climate: 'Semi-arid, West Texas. Avg high 95°F Jun-Aug. Extreme dust risk Apr-Sep. Occasional freezes Nov-Feb.'
+};
+
+const CAT_COLORS = {
+  air:'var(--cat-air)', mining:'var(--cat-mining)', radiation:'var(--cat-radiation)',
+  water:'var(--cat-water)', spcc:'var(--cat-spcc)', policy:'var(--cat-policy)',
+  lease:'var(--cat-lease)', dsl:'var(--cat-dsl)'
+};
+
+const ACTIONS = [
+  // WEEKLY
+  {id:'WK-M9R', cat:'air', freq:'weekly', weekday:1, title:'Weekly Method 9 Records Review',
+   desc:'Review and log opacity monitoring records from the prior week. Verify all readings are within permit limits. Flag any exceedances for deviation tracking.',
+   ref:'Air SOP 151925 – Special Condition 3',
+   weatherNote:'High wind events (>25 mph) in spring/fall may affect opacity readings. Document ambient conditions.'},
+
+  // MONTHLY
+  {id:'MO-GEN', cat:'air', freq:'monthly', dom:28, title:'Generator Records Review',
+   desc:'Review monthly generator operation records. Confirm hours of operation remain within permit-authorized limits. Retain records on-site for minimum 5 years.',
+   ref:'Air SOP 151925 – Emergency Generator Condition'},
+  {id:'MO-AIR', cat:'air', freq:'monthly', dom:28, title:'Air Controls Monthly Review',
+   desc:'Inspect and document baghouse performance, differential pressure readings, and dust suppression system status. Log any equipment anomalies.',
+   ref:'Air SOP 151925 – Special Condition 8',
+   weatherNote:'Summer months (Jun-Aug): verify water spray/misting system functionality before peak heat season.'},
+  {id:'MO-OPR', cat:'mining', freq:'monthly', dom:28, title:'Operational Records Compilation',
+   desc:'Compile monthly throughput, equipment hours, and operational data required by APO. Retain for APO annual report and TCEQ audit readiness.',
+   ref:'APO Reg AP0003135 – Reporting Conditions'},
+  {id:'MO-AST', cat:'spcc', freq:'monthly', dom:15, title:'AST Monthly Inspection',
+   desc:'Conduct visual inspection of Tank TA01 (10,000 gal diesel, installed 05/19/2023). Check for leaks, corrosion, overfill protection, grounding. Log on TCEQ form.',
+   ref:'TCEQ AST Registration #0093250 – 30 TAC §334',
+   weatherNote:'Inspect secondary containment after heavy rain events for water accumulation.'},
+  {id:'MO-WEL', cat:'water', freq:'monthly', dom:1, title:'Production Well Monitoring',
+   desc:'Record water levels and production readings for PW23-17 (40 GPM, 130 ft) and PW23-11 (20 GPM, 120 ft). Submit to Crane County Underground Water Conservation District if required.',
+   ref:'Well Reports 656196 & 656197 – TCEQ Chapter 36'},
+
+  // QUARTERLY
+  {id:'QT-M9O', cat:'air', freq:'quarterly', qmonths:[1,4,7,10], qday:15, title:'Quarterly Method 9 Opacity Test',
+   desc:'Conduct EPA Method 9 visible emissions observation at all applicable emission points. Certified observer required. Log weather, wind, observer ID, and readings.',
+   ref:'Air SOP 151925 – Special Condition 2',
+   weatherNote:'AVOID testing during high wind (>25 mph) or precipitation. Best window: 8–11 AM. Document ambient conditions on form.'},
+  {id:'QT-M22', cat:'air', freq:'quarterly', qmonths:[2,5,8,11], qday:15, title:'Quarterly Method 22 Fugitive Survey',
+   desc:'Conduct EPA Method 22 fugitive dust emissions survey at plant boundary, haul roads, and stockpiles. Document in fugitive dust log.',
+   ref:'Air SOP 151925 – Fugitive Emission Condition',
+   weatherNote:'Schedule during calm wind conditions. Spring (Mar-May) is peak fugitive dust season in Crane County — increase inspection frequency if wind events occur.'},
+  {id:'QT-WAT', cat:'water', freq:'quarterly', qmonths:[1,4,7,10], qday:1, title:'Quarterly Water Payment',
+   desc:'Submit quarterly water use payment to Crane County Underground Water Conservation District. Retain receipt and payment confirmation.',
+   ref:'Water Contract – Crane County UWCD'},
+  {id:'QT-SPL', cat:'spcc', freq:'quarterly', qmonths:[1,4,7,10], qday:30, title:'Spills & Releases Log Review',
+   desc:'Review quarterly spills and releases log. Confirm no reportable spills occurred; if so, verify TCEQ notification was made. File with SPCC records.',
+   ref:'SPCC Plan OP-0001182 – 40 CFR 112'},
+
+  // SEMI-ANNUAL
+  {id:'SA-DEV', cat:'air', freq:'semiannual', samonths:[1,7], saday:30, title:'Semi-Annual Deviation Report',
+   desc:'Submit semi-annual deviation report to TCEQ documenting any permit condition deviations during the preceding 6-month period. Report "no deviations" if applicable.',
+   ref:'Air SOP 151925 – Special Condition 12',
+   weatherNote:'January submission covers Jul–Dec operations. July submission covers Jan–Jun operations.'},
+  {id:'SA-SHT', cat:'air', freq:'semiannual', samonths:[6,12], saday:1, title:'Baghouse Shutter Inspection',
+   desc:'Conduct semi-annual inspection of all baghouse inlet shutters, bypass dampers, and isolation valves. Verify operation and document condition. Schedule maintenance if needed.',
+   ref:'Air SOP 151925 – Baghouse Maintenance Condition'},
+
+  // ANNUAL
+  {id:'AN-ERP', cat:'policy', freq:'annual', amonth:2, aday:15, title:'Emergency Response Plan Review',
+   desc:'Annual review and update of site Emergency Response Plan (ERP). Confirm emergency contact lists, spill response procedures, and evacuation routes are current. Train new personnel.',
+   ref:'SPCC/TCEQ Policy – Site Safety Requirements'},
+  {id:'AN-GLA', cat:'radiation', freq:'annual', amonth:2, aday:28, title:'GLA Annual Self-Evaluation',
+   desc:'Complete Texas DSHS Radiation Control Program annual self-evaluation for General License GLA G02501. Verify all 4 Cs-137 Berthold Tech gauges (serial numbers on file) are accounted for.',
+   ref:'TX DSHS GLA G02501 Amendment 02 – 25 TAC §289'},
+  {id:'AN-WTS', cat:'mining', freq:'annual', amonth:2, aday:27, title:'Weights & Measures Calibration',
+   desc:'Annual calibration and certification of all scales and measuring equipment used in product weighing and billing operations.',
+   ref:'Texas Dept. of Agriculture – Chapter 13 Weights & Measures'},
+  {id:'AN-WUS', cat:'water', freq:'annual', amonth:3, aday:1, title:'Annual Water Use Survey',
+   desc:'Submit annual water use survey to Crane County Underground Water Conservation District. Report total gallons pumped from PW23-17 and PW23-11 for prior calendar year.',
+   ref:'Crane County UWCD Rules – Chapter 3'},
+  {id:'AN-GHG', cat:'air', freq:'annual', amonth:3, aday:31, title:'GHG Annual Report',
+   desc:'Submit EPA Greenhouse Gas Reporting Program (GHGRP) annual report for applicable emission sources. Confirm reporting threshold status. File via EPA e-GGRT portal.',
+   ref:'40 CFR Part 98 – GHGRP'},
+  {id:'AN-DSL', cat:'dsl', freq:'annual', amonth:4, aday:1, title:'DSL Annual Species Assessment',
+   desc:'Conduct annual Dunes Sagebrush Lizard (Nolinia arenicola) habitat assessment per Certificate of Inclusion CCAA-23-06-005. Document land disturbance activities and conservation measures.',
+   ref:'DSL Certificate of Inclusion CCAA-23-06-005 – USFWS',
+   weatherNote:'CRITICAL: Survey must be conducted March 15–June 30 when lizards are active. Avoid surveys during cold snaps (<50°F morning temp). Qualified biologist required. Coordinate with USFWS for timing.'},
+  {id:'AN-SPC', cat:'spcc', freq:'annual', amonth:1, aday:30, title:'SPCC Annual Facility Review',
+   desc:'Annual management review of SPCC Plan including oil inventory, secondary containment inspections, and personnel training verification. Document in SPCC Plan amendment log.',
+   ref:'SPCC Plan OP-0001182 – 40 CFR 112.21'},
+  {id:'AN-SRF', cat:'mining', freq:'annual', amonth:10, aday:1, title:'Surface Inventory Report',
+   desc:'Annual surface inventory and reclamation progress report. Document mining progress, reclaimed acreage, and bond adequacy relative to 817-acre permit area.',
+   ref:'APO Reg AP0003135 – Annual Report Condition'},
+  {id:'AN-APO', cat:'lease', freq:'annual', amonth:10, aday:17, title:'APO Registration Renewal',
+   desc:'Renew TCEQ Aggregate Production Operations registration AP0003135. Submit renewal application, $1,500 fee, and updated site map. Current registration expires 2026-10-17.',
+   ref:'APO Registration AP0003135 – 30 TAC §111.145'},
+  {id:'AN-WMC', cat:'water', freq:'annual', amonth:12, aday:1, title:'Water Meter Annual Calibration',
+   desc:'Calibrate and certify production well meters for PW23-17 and PW23-11. Retain calibration certificates. Required by Crane County UWCD permit conditions.',
+   ref:'Crane County UWCD Rules'},
+  {id:'AN-RAD', cat:'radiation', freq:'annual', amonth:12, aday:1, title:'Radiation Safety Training',
+   desc:'Annual radiation safety training for all personnel who handle or work near nuclear gauges. Document attendance, training content, and certifications. RSO (J. Yazzie) to conduct.',
+   ref:'TX DSHS GLA G02501 – 25 TAC §289.201'},
+  {id:'AN-RSO', cat:'radiation', freq:'annual', amonth:12, aday:1, title:'RSO Annual Review',
+   desc:'Radiation Safety Officer (Joseph Yazzie) annual program review. Audit gauge inventory, leak test records, transport documentation, and license condition compliance.',
+   ref:'TX DSHS GLA G02501 – RSO Responsibilities'},
+  {id:'AN-DRP', cat:'dsl', freq:'annual', amonth:12, aday:1, title:'DSL Annual Report to USFWS',
+   desc:'Submit annual report to US Fish & Wildlife Service documenting all activities conducted under the DSL Certificate of Inclusion during the calendar year.',
+   ref:'DSL Certificate of Inclusion CCAA-23-06-005 – USFWS Reporting',
+   weatherNote:'Report covers all DSL monitoring, surveys, and conservation activities from Jan–Dec. Submit by December 31.'},
+
+  // TRIENNIAL
+  {id:'TR-NGL', cat:'radiation', freq:'triennial', nextDue:'2027-01-15', title:'Nuclear Gauge Leak Tests',
+   desc:'Wipe tests for all 4 Cs-137 Berthold Technology gauges under GLA G02501. Must be performed by licensed professional. Retain test records for minimum 3 years. Next due: January 15, 2027.',
+   ref:'TX DSHS GLA G02501 – 25 TAC §289.201(f)(8)',
+   weatherNote:'Schedule in early January to allow time for lab results before regulatory deadline.'},
+
+  // QUINQUENNIAL
+  {id:'QN-SPE', cat:'spcc', freq:'quinquennial', nextDue:'2026-01-16', title:'SPCC PE Certification Review',
+   desc:'Professional Engineer (PE) certification review and amendment of SPCC Plan. Certifying PE must be licensed in Texas. OVERDUE – due January 16, 2026. Coordinate with environmental consultant immediately.',
+   ref:'SPCC Plan OP-0001182 – 40 CFR 112.3(d)',
+   weatherNote:'No seasonal constraint. Schedule PE site visit before end of Q1 2026.'},
+
+  // QUINQUENNIAL
+  {id:'QN-WPA', cat:'water', freq:'quinquennial', nextDue:'2028-01-01', title:'Water Price Adjustment Review',
+   desc:'5-year water pricing and contract renegotiation with Crane County UWCD. Review water rate schedule and update purchase agreement.',
+   ref:'Water Contract – Crane County UWCD – 5-Year Review'},
+
+  // ONE-TIME
+  {id:'OT-AIR', cat:'air', freq:'once', nextDue:'2028-03-23', title:'Air SOP Renewal Tracking',
+   desc:'Air Standard Operating Permit 151925 expires September 24, 2028. TCEQ typically requires renewal application 180+ days prior to expiration. Initiate renewal process no later than March 23, 2028.',
+   ref:'Air SOP 151925 – Permit Condition 1 – Exp 2028-09-24'}
+];
+
+const PERMITS = [
+  {id:'OP-0001174', title:'Air Standard Operating Permit', agency:'TCEQ', effective:'2024-09-24', expiry:'2028-09-24', cat:'air'},
+  {id:'AP0003135',  title:'APO Registration', agency:'TCEQ', effective:'2022-10-17', expiry:'2026-10-17', cat:'mining'},
+  {id:'G02501.002', title:'General License – Radiation (GLA)', agency:'TX DSHS', effective:'2023-04-19', expiry:null, cat:'radiation'},
+  {id:'0093250',    title:'AST Registration', agency:'TCEQ', effective:'2023-07-06', expiry:null, cat:'spcc'},
+  {id:'052127',     title:'OSSF Permit', agency:'TCEQ', effective:'2018-07-30', expiry:null, cat:'water'},
+  {id:'OP-0001182', title:'SPCC Plan', agency:'TCEQ/EPA', effective:'2021-01-16', expiry:null, cat:'spcc'},
+  {id:'CCAA-23-06', title:'DSL Certificate of Inclusion', agency:'USFWS', effective:'2023-09-14', expiry:'2028-09-14', cat:'dsl'},
+  {id:'PW23-17',    title:'Production Well Permit – PW23-17', agency:'TCEQ', effective:'2023-12-20', expiry:null, cat:'water'},
+  {id:'PW23-11',    title:'Production Well Permit – PW23-11', agency:'TCEQ', effective:'2023-12-21', expiry:null, cat:'water'},
+  {id:'OPP-1351',   title:'Mining Operating Permit – OPP-1351', agency:'TCEQ', effective:'2021-06-01', expiry:'2026-06-01', cat:'mining'},
+  {id:'OPP-1362',   title:'Mining Operating Permit – OPP-1362', agency:'TCEQ', effective:'2022-03-01', expiry:'2027-03-01', cat:'mining'},
+  {id:'OPP-1360',   title:'Mining Operating Permit – OPP-1360', agency:'TCEQ', effective:'2022-01-01', expiry:'2027-01-01', cat:'mining'},
+  {id:'OPP-1365',   title:'Mining Operating Permit – OPP-1365', agency:'TCEQ', effective:'2023-05-01', expiry:'2028-05-01', cat:'mining'},
+  {id:'NTNC-PEND',  title:'NTNC Water System Permit (Pending)', agency:'TCEQ', effective:null, expiry:null, cat:'water'}
+];
+
+/* ====================================================
+   EVENT GENERATION
+   ==================================================== */
+const TODAY = new Date();
+TODAY.setHours(0,0,0,0);
+
+function pad(n){ return String(n).padStart(2,'0'); }
+function fmtDate(d){ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function parseDate(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
+
+function generateEvents(start, end){
+  const events = {};
+  const add = (ev) => { const k=ev.id+'|'+ev.date; if(!events[k]) events[k]=ev; };
+
+  const cur = new Date(start);
+  while(cur <= end){
+    const y=cur.getFullYear(), m=cur.getMonth()+1, d=cur.getDate();
+    const ds = fmtDate(cur);
+
+    for(const a of ACTIONS){
+      if(a.freq==='weekly'){
+        if(cur.getDay()===a.weekday) add({...a, date:ds});
+      }
+      else if(a.freq==='monthly'){
+        const last = new Date(y,m,0).getDate();
+        const dom = a.dom==='last'?last:Math.min(a.dom,last);
+        if(d===dom) add({...a, date:ds});
+      }
+      else if(a.freq==='quarterly'){
+        if(a.qmonths.includes(m) && d===a.qday) add({...a, date:ds});
+      }
+      else if(a.freq==='semiannual'){
+        if(a.samonths.includes(m) && d===a.saday) add({...a, date:ds});
+      }
+      else if(a.freq==='annual'){
+        if(m===a.amonth && d===a.aday) add({...a, date:ds});
+      }
+      else if(a.freq==='triennial'||a.freq==='quinquennial'||a.freq==='once'){
+        if(ds===a.nextDue) add({...a, date:ds});
+      }
+    }
+    cur.setDate(cur.getDate()+1);
+  }
+  return Object.values(events).sort((a,b)=>a.date.localeCompare(b.date));
+}
+
+function eventTimeClass(dateStr){
+  const d = parseDate(dateStr);
+  const diff = Math.floor((d-TODAY)/(1000*60*60*24));
+  const nm = new Date(TODAY.getFullYear(), TODAY.getMonth()+1, 1);
+  const nm2 = new Date(TODAY.getFullYear(), TODAY.getMonth()+2, 1);
+  if(diff<0) return 'overdue';
+  if(diff<=30) return 'due-soon';
+  if(d>=new Date(TODAY.getFullYear(),TODAY.getMonth(),1) && d<nm) return 'this-month';
+  if(d>=nm && d<nm2) return 'next-month';
+  return 'far-future';
+}
+
+function statusLabel(cls){
+  return {overdue:'Overdue',  'due-soon':'Due Soon', 'this-month':'This Month', 'next-month':'Next Month', 'far-future':'Upcoming'}[cls]||cls;
+}
+
+/* ====================================================
+   STATE
+   ==================================================== */
+const GEN_START = new Date(2025,9,1);
+const GEN_END   = new Date(2031,11,31);
+let ALL_EVENTS = generateEvents(GEN_START, GEN_END);
+
+let viewYear  = TODAY.getFullYear();
+let viewMonth = TODAY.getMonth()+1;
+let activeCat = 'all';
+let currentView = 'month';
+let searchQuery = '';
+
+/* ====================================================
+   STATS
+   ==================================================== */
+function computeStats(){
+  const nm = new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1);
+  const nm2 = new Date(TODAY.getFullYear(),TODAY.getMonth()+2,1);
+  const in30 = new Date(TODAY); in30.setDate(in30.getDate()+30);
+
+  let overdue=0, thisMonth=0, soon=0;
+  const seen = new Set();
+  for(const ev of ALL_EVENTS){
+    if(seen.has(ev.id)) continue;
+    const d=parseDate(ev.date);
+    const diff=Math.floor((d-TODAY)/(1000*60*60*24));
+    if(diff<0){ overdue++; seen.add(ev.id); }
+    else if(d>=new Date(TODAY.getFullYear(),TODAY.getMonth(),1)&&d<nm){ thisMonth++; }
+    if(diff>=0&&d<=in30) soon++;
+  }
+  document.getElementById('stat-overdue').textContent=overdue;
+  document.getElementById('stat-thismonth').textContent=thisMonth;
+  document.getElementById('stat-soon').textContent=soon;
+
+  const mon = new Date(TODAY).toLocaleString('en-US',{month:'long',year:'numeric'});
+  document.getElementById('stat-thismonth-label').textContent=mon;
+
+  // Overdue banner
+  const overdueEvs = ALL_EVENTS.filter(e=>parseDate(e.date)<TODAY);
+  const seen2=new Set(); const uniq=[];
+  for(const e of overdueEvs){ if(!seen2.has(e.id)){seen2.add(e.id);uniq.push(e);} }
+  if(uniq.length>0){
+    const names=uniq.slice(0,3).map(e=>`${e.title} (${e.date})`).join('; ');
+    document.getElementById('overdue-banner-text').textContent=
+      uniq.length>3?`${names} and ${uniq.length-3} more.`:names;
+    document.getElementById('overdue-banner').style.display='flex';
+  } else {
+    document.getElementById('overdue-banner').style.display='none';
+  }
+}
+
+/* ====================================================
+   CATEGORY FILTER
+   ==================================================== */
+function toggleCat(cat){
+  activeCat=cat;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  document.getElementById('chip-'+(cat==='all'?'all':cat)).classList.add('active');
+  render();
+}
+
+function filteredEvents(){
+  let evs = ALL_EVENTS;
+  if(activeCat!=='all') evs=evs.filter(e=>e.cat===activeCat);
+  if(searchQuery) evs=evs.filter(e=>e.title.toLowerCase().includes(searchQuery)||
+    (e.desc&&e.desc.toLowerCase().includes(searchQuery)));
+  return evs;
+}
+
+function handleSearch(val){
+  searchQuery=val.toLowerCase().trim();
+  render();
+}
+
+/* ====================================================
+   VIEW SWITCHING
+   ==================================================== */
+const CAL_ONLY_IDS = ['view-month','view-lifecycle','view-list','cal-toolbar','month-strip'];
+
+function setView(v){
+  currentView=v;
+  document.querySelectorAll('.view-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.view-btn').forEach(b=>{
+    if(b.textContent.toLowerCase()===v) b.classList.add('active');
+  });
+  document.getElementById('view-month').style.display=v==='month'?'block':'none';
+  document.getElementById('view-lifecycle').style.display=v==='lifecycle'?'block':'none';
+  document.getElementById('view-list').style.display=v==='list'?'block':'none';
+  render();
+}
+
+function navPermits(){
+  // Switch sidebar active state
+  document.getElementById('sb-calendar').classList.remove('active');
+  document.getElementById('sb-permits').classList.add('active');
+  // Update topbar title
+  document.querySelector('.tb-title').textContent='Permits & Authorizations';
+  // Hide calendar-specific chrome, show permits view
+  document.getElementById('cal-toolbar').style.display='none';
+  document.getElementById('month-strip').style.display='none';
+  document.getElementById('view-month').style.display='none';
+  document.getElementById('view-lifecycle').style.display='none';
+  document.getElementById('view-list').style.display='none';
+  document.getElementById('view-permits').style.display='block';
+  renderPermits();
+}
+
+function navCalendar(){
+  document.getElementById('sb-permits').classList.remove('active');
+  document.getElementById('sb-calendar').classList.add('active');
+  document.querySelector('.tb-title').textContent='Compliance Calendar';
+  document.getElementById('cal-toolbar').style.display='flex';
+  document.getElementById('month-strip').style.display='flex';
+  document.getElementById('view-permits').style.display='none';
+  setView(currentView);
+}
+
+/* ====================================================
+   PERMITS VIEW
+   ==================================================== */
+const CAT_LABELS = {air:'Air',mining:'Mining',radiation:'Radiation',water:'Water',
+  spcc:'SPCC',policy:'Policy',lease:'Lease',dsl:'DSL'};
+
+function permitStatus(p){
+  if(!p.effective) return {cls:'pending',label:'Pending'};
+  if(!p.expiry) return {cls:'no-exp',label:'No Expiry'};
+  const exp=parseDate(p.expiry);
+  if(exp<TODAY) return {cls:'expired',label:'Expired'};
+  const sixMo=new Date(TODAY); sixMo.setMonth(sixMo.getMonth()+6);
+  if(exp<sixMo) return {cls:'expiring',label:'Expiring Soon'};
+  return {cls:'active',label:'Active'};
+}
+
+function renderPermits(){
+  const tbody=document.getElementById('permits-tbody');
+  tbody.innerHTML='';
+  const sorted=[...PERMITS].sort((a,b)=>{
+    const sa=permitStatus(a), sb=permitStatus(b);
+    const order={expired:0,expiring:1,active:2,'no-exp':3,pending:4};
+    return (order[sa.cls]??5)-(order[sb.cls]??5);
+  });
+  sorted.forEach(p=>{
+    const st=permitStatus(p);
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td>
+        <div class="permit-id">${p.id}</div>
+        <div style="font-size:13px;font-weight:500;color:var(--text-primary);margin-top:2px;">${p.title}</div>
+      </td>
+      <td><span style="font-size:12px;">${p.agency}</span></td>
+      <td>
+        <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:${CAT_COLORS[p.cat]||'#666'};">
+          <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${CAT_COLORS[p.cat]||'#999'};flex-shrink:0;"></span>
+          ${CAT_LABELS[p.cat]||p.cat}
+        </span>
+      </td>
+      <td style="font-size:12px;color:var(--text-secondary);">${p.effective||'—'}</td>
+      <td style="font-size:12px;color:${st.cls==='expiring'?'var(--due-soon)':st.cls==='expired'?'var(--text-muted)':'var(--text-secondary)'};">
+        ${p.expiry||'—'}
+      </td>
+      <td><span class="permit-status ${st.cls}">${st.label}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function toggleUpload(){
+  const zone=document.getElementById('upload-zone');
+  zone.classList.toggle('visible');
+  if(zone.classList.contains('visible')){
+    zone.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+
+function handleFileSelect(e){
+  const file=e.target.files[0];
+  if(file) processUploadedFile(file);
+}
+
+function handleFileDrop(e){
+  e.preventDefault();
+  document.getElementById('upload-zone').classList.remove('drag-over');
+  const file=e.dataTransfer.files[0];
+  if(file) processUploadedFile(file);
+}
+
+function processUploadedFile(file){
+  const zone=document.getElementById('upload-zone');
+  const success=document.getElementById('upload-success');
+  zone.classList.remove('visible');
+  success.classList.add('visible');
+  success.innerHTML=`✓ <strong>${file.name}</strong> uploaded successfully. This permit will be queued for parsing and added to the compliance calendar once reviewed.`;
+  setTimeout(()=>success.classList.remove('visible'),6000);
+}
+
+/* ====================================================
+   MONTH STRIP
+   ==================================================== */
+function buildMonthStrip(){
+  const strip=document.getElementById('month-strip');
+  strip.innerHTML='';
+  // Build months with overdue flags
+  const overdueMonths=new Set();
+  ALL_EVENTS.filter(e=>parseDate(e.date)<TODAY).forEach(e=>{
+    const d=parseDate(e.date);
+    overdueMonths.add(`${d.getFullYear()}-${d.getMonth()+1}`);
+  });
+  const start=new Date(2025,9,1); // Oct 2025
+  for(let i=0;i<20;i++){
+    const d=new Date(start.getFullYear(),start.getMonth()+i,1);
+    const y=d.getFullYear(),m=d.getMonth()+1;
+    const key=`${y}-${m}`;
+    const label=d.toLocaleString('en-US',{month:'short'})+' '+String(y).slice(2);
+    const btn=document.createElement('button');
+    btn.className='mstrip-btn'+(overdueMonths.has(key)?' has-overdue':'');
+    if(y===viewYear&&m===viewMonth) btn.classList.add('active');
+    btn.textContent=label;
+    btn.onclick=()=>{viewYear=y;viewMonth=m;buildMonthStrip();renderMonth();};
+    strip.appendChild(btn);
+  }
+}
+
+/* ====================================================
+   MONTH CALENDAR
+   ==================================================== */
+function navMonth(dir){
+  viewMonth+=dir;
+  if(viewMonth>12){viewMonth=1;viewYear++;}
+  if(viewMonth<1){viewMonth=12;viewYear--;}
+  buildMonthStrip();
+  renderMonth();
+}
+
+function goToday(){
+  viewYear=TODAY.getFullYear();
+  viewMonth=TODAY.getMonth()+1;
+  buildMonthStrip();
+  renderMonth();
+}
+
+function renderMonth(){
+  const label=new Date(viewYear,viewMonth-1,1)
+    .toLocaleString('en-US',{month:'long',year:'numeric'});
+  document.getElementById('cal-month-label').textContent=label;
+
+  const cells=document.getElementById('cal-cells');
+  cells.innerHTML='';
+
+  const firstDay=new Date(viewYear,viewMonth-1,1).getDay();
+  const daysInMonth=new Date(viewYear,viewMonth,0).getDate();
+  const daysInPrev=new Date(viewYear,viewMonth-1,0).getDate();
+  const totalCells=Math.ceil((firstDay+daysInMonth)/7)*7;
+
+  const evs=filteredEvents();
+  const byDate={};
+  evs.forEach(ev=>{
+    if(!byDate[ev.date]) byDate[ev.date]=[];
+    byDate[ev.date].push(ev);
+  });
+
+  for(let i=0;i<totalCells;i++){
+    const cell=document.createElement('div');
+    let d,mo,yr;
+    if(i<firstDay){d=daysInPrev-(firstDay-1-i);mo=viewMonth-1;yr=viewYear;if(mo<1){mo=12;yr--;}}
+    else if(i>=firstDay+daysInMonth){d=i-firstDay-daysInMonth+1;mo=viewMonth+1;yr=viewYear;if(mo>12){mo=1;yr++;}}
+    else{d=i-firstDay+1;mo=viewMonth;yr=viewYear;}
+
+    const dateStr=`${yr}-${pad(mo)}-${pad(d)}`;
+    const isToday=(d===TODAY.getDate()&&mo===TODAY.getMonth()+1&&yr===TODAY.getFullYear());
+    const isOther=(mo!==viewMonth);
+
+    cell.className='cal-cell'+(isOther?' other-month':'')+(isToday?' today':'');
+    const numEl=document.createElement('div');
+    numEl.className='cal-day-num';
+    numEl.textContent=d;
+    cell.appendChild(numEl);
+
+    const dayEvs=byDate[dateStr]||[];
+    const maxShow=3;
+    dayEvs.slice(0,maxShow).forEach(ev=>{
+      const bar=document.createElement('div');
+      const cls=eventTimeClass(ev.date);
+      bar.className=`ev-bar ${cls}`;
+      bar.style.borderLeftColor=CAT_COLORS[ev.cat]||'';
+      bar.textContent=ev.title;
+      bar.title=ev.title+' — '+ev.date;
+      bar.onclick=()=>openPanel(ev);
+      cell.appendChild(bar);
+    });
+    if(dayEvs.length>maxShow){
+      const more=document.createElement('div');
+      more.className='cal-more';
+      more.textContent=`+${dayEvs.length-maxShow} more`;
+      more.onclick=()=>{
+        // show all in panel
+        const ev=dayEvs[maxShow];
+        openPanel(ev);
+      };
+      cell.appendChild(more);
+    }
+    cells.appendChild(cell);
+  }
+}
+
+/* ====================================================
+   LIFECYCLE VIEW
+   ==================================================== */
+function renderLifecycle(){
+  const wrap=document.getElementById('lifecycle-wrap');
+  wrap.innerHTML='';
+
+  const startYr=2018, endYr=2031;
+  const totalYrs=endYr-startYr+1;
+
+  // Header
+  const hdr=document.createElement('div');
+  hdr.className='lc-header-row';
+  const lcol=document.createElement('div');
+  lcol.className='lc-label-col';
+  lcol.textContent='Permit / Authorization';
+  hdr.appendChild(lcol);
+  const tl=document.createElement('div');
+  tl.className='lc-timeline';
+  for(let y=startYr;y<=endYr;y++){
+    const yl=document.createElement('div');
+    yl.className='lc-year-label';
+    yl.textContent=y;
+    tl.appendChild(yl);
+  }
+  hdr.appendChild(tl);
+  wrap.appendChild(hdr);
+
+  // Today line offset
+  const todayOffset=((TODAY.getFullYear()-startYr)+(TODAY.getMonth()/12))/totalYrs*100;
+
+  PERMITS.forEach(p=>{
+    const row=document.createElement('div');
+    row.className='lc-permit-row';
+
+    const nm=document.createElement('div');
+    nm.className='lc-permit-name';
+    nm.innerHTML=`<div class="lc-permit-title">${p.title}</div><div class="lc-permit-id">${p.id} · ${p.agency}</div>`;
+    row.appendChild(nm);
+
+    const ba=document.createElement('div');
+    ba.className='lc-bar-area';
+    ba.style.position='relative';
+
+    // Today line
+    const tline=document.createElement('div');
+    tline.className='lc-today-line';
+    tline.style.left=todayOffset+'%';
+    ba.appendChild(tline);
+
+    if(p.effective){
+      const eff=parseDate(p.effective);
+      const exp=p.expiry?parseDate(p.expiry):new Date(endYr+1,0,1);
+      const left=Math.max(0,((eff.getFullYear()-startYr)+(eff.getMonth()/12))/totalYrs*100);
+      const right=Math.min(100,((exp.getFullYear()-startYr)+(exp.getMonth()/12))/totalYrs*100);
+      const width=right-left;
+
+      const bar=document.createElement('div');
+      bar.className='lc-bar';
+      if(!p.expiry) bar.classList.add('no-exp');
+      else if(parseDate(p.expiry)<TODAY) bar.classList.add('expired');
+      else if(parseDate(p.expiry)<new Date(TODAY.getFullYear(),TODAY.getMonth()+6,1)) bar.classList.add('expiring');
+      bar.style.left=left+'%';
+      bar.style.width=width+'%';
+      bar.textContent=p.expiry?`Exp ${p.expiry}`:'No Exp.';
+      ba.appendChild(bar);
+    } else {
+      const ph=document.createElement('div');
+      ph.style.cssText='padding:4px 0;font-size:11px;color:var(--text-muted);font-style:italic;padding-top:6px;';
+      ph.textContent='Pending';
+      ba.appendChild(ph);
+    }
+
+    row.appendChild(ba);
+    wrap.appendChild(row);
+  });
+}
+
+/* ====================================================
+   LIST VIEW
+   ==================================================== */
+function renderList(){
+  const wrap=document.getElementById('list-table');
+  wrap.innerHTML='';
+  const tbl=document.createElement('table');
+  tbl.innerHTML=`<thead><tr>
+    <th>Date</th><th>Action</th><th>Category</th><th>Frequency</th><th>Status</th><th>Permit Ref</th>
+  </tr></thead>`;
+  const tbody=document.createElement('tbody');
+
+  const evs=filteredEvents();
+  // Show upcoming 24 months + all overdue
+  const cutoff=new Date(TODAY.getFullYear(),TODAY.getMonth()+24,1);
+  const shown=evs.filter(e=>{
+    const d=parseDate(e.date);
+    return d<TODAY||d<cutoff;
+  }).slice(0,200);
+
+  shown.forEach(ev=>{
+    const cls=eventTimeClass(ev.date);
+    const tr=document.createElement('tr');
+    tr.onclick=()=>openPanel(ev);
+    tr.innerHTML=`
+      <td style="font-weight:500;white-space:nowrap;">${ev.date}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="cat-dot" style="background:${CAT_COLORS[ev.cat]||'#999'}"></span>
+          ${ev.title}
+        </div>
+      </td>
+      <td style="text-transform:capitalize;">${ev.cat}</td>
+      <td style="text-transform:capitalize;color:var(--text-secondary);">${ev.freq}</td>
+      <td><span class="status-pill ${cls}">${statusLabel(cls)}</span></td>
+      <td style="color:var(--text-muted);font-size:11px;">${ev.ref||'—'}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  if(shown.length===0){
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td colspan="6" style="text-align:center;padding:32px;color:var(--text-muted);">No actions match current filters.</td>`;
+    tbody.appendChild(tr);
+  }
+
+  tbl.appendChild(tbody);
+  wrap.appendChild(tbl);
+}
+
+/* ====================================================
+   DETAIL PANEL
+   ==================================================== */
+function openPanel(ev){
+  const cls=eventTimeClass(ev.date);
+  document.getElementById('dp-title').textContent=ev.title;
+  document.getElementById('dp-badge-wrap').innerHTML=
+    `<span class="dp-badge ${cls}">${statusLabel(cls)} — ${ev.date}</span>
+     <span style="margin-left:8px;font-size:11px;color:var(--text-muted);text-transform:capitalize;">${ev.cat} · ${ev.freq}</span>`;
+
+  const body=document.getElementById('dp-body');
+  body.innerHTML='';
+
+  const fields=[
+    {label:'Site',value:`${SITE.name} — ${SITE.address}`},
+    {label:'Company',value:SITE.company},
+    {label:'Due Date',value:ev.date},
+    {label:'Category',value:ev.cat.charAt(0).toUpperCase()+ev.cat.slice(1)},
+    {label:'Frequency',value:ev.freq.charAt(0).toUpperCase()+ev.freq.slice(1)},
+    {label:'Description',value:ev.desc||''},
+    {label:'Regulatory Reference',value:ev.ref||'—'},
+  ];
+  fields.forEach(f=>{
+    if(!f.value) return;
+    const d=document.createElement('div');
+    d.className='dp-field';
+    d.innerHTML=`<div class="dp-field-label">${f.label}</div><div class="dp-field-value">${f.value}</div>`;
+    body.appendChild(d);
+  });
+
+  if(ev.weatherNote){
+    const w=document.createElement('div');
+    w.innerHTML=`<div class="dp-field-label">Site/Weather Notes</div>
+      <div class="dp-weather">🌤 ${ev.weatherNote}</div>`;
+    body.appendChild(w);
+  }
+
+  document.getElementById('detail-panel').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+}
+
+function closePanel(){
+  document.getElementById('detail-panel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+/* ====================================================
+   MAIN RENDER
+   ==================================================== */
+function render(){
+  if(currentView==='month') renderMonth();
+  else if(currentView==='lifecycle') renderLifecycle();
+  else if(currentView==='list') renderList();
+}
+
+/* ====================================================
+   LIVE WEATHER  (calls /api/weather proxied by server.js)
+   ==================================================== */
+function wxIcon(cond){
+  const c=(cond||'').toLowerCase();
+  if(c.includes('thunder'))                         return '⛈️';
+  if(c.includes('rain')||c.includes('shower'))      return '🌧️';
+  if(c.includes('drizzle'))                         return '🌦️';
+  if(c.includes('snow'))                            return '❄️';
+  if(c.includes('fog'))                             return '🌫️';
+  if(c.includes('partly cloudy')||c.includes('partly sunny')) return '⛅';
+  if(c.includes('mostly cloudy'))                   return '🌥️';
+  if(c.includes('mostly sunny')||c.includes('mostly clear'))  return '🌤️';
+  if(c.includes('sunny')||c.includes('clear'))      return '☀️';
+  return '🌡️';
+}
+function wxWindMax(s){ const n=(s||'').match(/\d+/g); return n?Math.max(...n.map(Number)):0; }
+function wxDayAbbr(name){
+  const map={monday:'Mon',tuesday:'Tue',wednesday:'Wed',thursday:'Thu',
+             friday:'Fri',saturday:'Sat',sunday:'Sun'};
+  return map[name.toLowerCase().replace(' night','').trim()]||name.slice(0,3);
+}
+function wxSeason(){
+  const m=new Date().getMonth();
+  if(m>=2&&m<=4) return 'Spring — peak dust season';
+  if(m>=5&&m<=7) return 'Summer — extreme heat';
+  if(m>=8&&m<=10) return 'Fall — moderate conditions';
+  return 'Winter — freeze risk';
+}
+
+function loadWeather(){
+  fetch('/api/weather')
+    .then(r=>r.json())
+    .then(data=>{
+      if(!data.ok||!data.periods||!data.periods.length) return;
+      const periods=data.periods;
+      const now=periods[0];
+      document.getElementById('wx-now-icon').textContent=wxIcon(now.shortForecast);
+      document.getElementById('wx-now-temp').textContent=now.temperature;
+      document.getElementById('wx-now-cond').textContent=now.shortForecast+' · '+now.name;
+      document.getElementById('wx-now-detail').textContent=
+        'Wind: '+now.windDirection+' '+now.windSpeed+' · '+wxSeason();
+
+      const days=periods.filter(p=>p.isDaytime).slice(1,6);
+      const nights=periods.filter(p=>!p.isDaytime);
+      const grid=document.getElementById('wx-forecast-grid');
+      grid.innerHTML='';
+      days.forEach(p=>{
+        const stem=p.name.toLowerCase().split(' ')[0];
+        const night=nights.find(n=>n.name.toLowerCase().includes(stem));
+        const lo=night?night.temperature+'°':'—';
+        const wmax=wxWindMax(p.windSpeed);
+        const hiWind=wmax>=20;
+        const precip=/(rain|shower|thunder|snow|drizzle)/i.test(p.shortForecast);
+        const col=document.createElement('div');
+        col.className='wx-day';
+        col.innerHTML=`
+          <div class="wx-day-name">${wxDayAbbr(p.name)}</div>
+          <div class="wx-day-icon">${wxIcon(p.shortForecast)}</div>
+          <div class="wx-day-hi">${p.temperature}°</div>
+          <div class="wx-day-lo">${lo}</div>
+          <div class="wx-day-wind">${p.windDirection} ${p.windSpeed}<br>${precip?'⚠ Precip':'No precip'}</div>
+          ${hiWind?'<span class="wx-day-warn">⚠ High Wind</span>':''}
+        `;
+        grid.appendChild(col);
+      });
+      const ts=new Date(data.updated).toLocaleString('en-US',
+        {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+      document.getElementById('wx-footer').textContent=
+        'NWS · MAF · Live · Updated '+ts+' · High winds (≥20 mph) may affect Method 22 surveys';
+    })
+    .catch(()=>{}); // silently keep static fallback if server unavailable
+}
+
+/* ====================================================
+   INIT
+   ==================================================== */
+computeStats();
+buildMonthStrip();
+render();
+loadWeather();
+</script>
+</body>
+</html>
