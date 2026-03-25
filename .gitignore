@@ -1,0 +1,7 @@
+# Source documents - not part of the HTML project
+*.pdf
+*.xlsx
+Air Permits/
+
+# Claude Code session data
+.claude/
